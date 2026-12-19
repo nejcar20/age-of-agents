@@ -191,6 +191,14 @@ cd src-tauri && cargo test      # backend tests
 npm run tauri build             # a .app and .dmg in src-tauri/target/release/bundle/
 ```
 
+CI runs both test suites on every push and pull request. To stop a secret
+from being committed in the first place, turn on the pre-commit check once per
+clone (it needs `brew install gitleaks`):
+
+```sh
+git config core.hooksPath .githooks
+```
+
 Every screenshot here comes from the built-in preview harness, which renders
 the real components with sample data and needs neither Herdr nor Tauri:
 
